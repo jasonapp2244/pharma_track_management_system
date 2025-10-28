@@ -1,5 +1,5 @@
 <?php
-
+// use app/Http/Middleware/AuthMiddleware
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\AdminController;
@@ -26,5 +26,4 @@ Route::middleware(['auth.custom:admin'])->prefix('admin')->name('admin.')->group
 // --- User routes ---
 Route::middleware(['auth.custom:user'])->prefix('user')->name('user.')->group(function () {
     Route::get('/dashboard', [UserController::class, 'userDashboard'])->name('user_dashboard');
-    // Add more user-specific routes here
 });

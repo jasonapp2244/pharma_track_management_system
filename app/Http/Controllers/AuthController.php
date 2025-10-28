@@ -38,7 +38,7 @@ class AuthController extends Controller
             } elseif ($user->role_id == 2) {
                 // Normal User
                 // dd('user');
-                return redirect()->route('user.user_dashboard')->with('success', 'Welcome back!');
+               return redirect()->route('user.user_dashboard');
             } else {
                 // Any other roles (optional)
                 Auth::logout();
